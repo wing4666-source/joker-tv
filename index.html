@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ジョーカー：フォリ・ア・ドゥ TV ｜ シネマ音響・公式配信ガイド</title>
+<meta name="description" content="映画『ジョーカー：フォリ・ア・ドゥ』をテレビの大画面で楽しむためのTVアプリ。公式予告編、公式配信サービスの案内、自動でオンになるシネマ音響モード、日本語検索。">
+<meta name="theme-color" content="#07060a">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="bg-layers" aria-hidden="true">
+  <div class="bg-glow bg-glow-a"></div>
+  <div class="bg-glow bg-glow-b"></div>
+  <div class="bg-grain"></div>
+  <div class="bg-vignette"></div>
+</div>
+
+<header class="topbar">
+  <div class="brand" aria-label="JOKER TV">
+    <span class="brand-j">JOKER</span><span class="brand-tv">TV</span>
+  </div>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="メニュー">
+    <button class="tab" role="tab" data-tab="home" data-focus aria-selected="true">ホーム</button>
+    <button class="tab" role="tab" data-tab="trailer" data-focus aria-selected="false">予告編</button>
+    <button class="tab" role="tab" data-tab="watch" data-focus aria-selected="false">どこで観る</button>
+    <button class="tab" role="tab" data-tab="sound" data-focus aria-selected="false">シネマ音響</button>
+    <button class="tab" role="tab" data-tab="info" data-focus aria-selected="false">作品情報</button>
+    <button class="tab" role="tab" data-tab="search" data-focus aria-selected="false">検索</button>
+  </nav>
+  <div class="status">
+    <span class="sound-pill" id="soundPill" title="起動時に自動でオン"><i class="pill-dot"></i>シネマ音響 自動ON</span>
+    <button class="mute-btn" id="muteBtn" data-focus aria-pressed="false">音 ON</button>
+    <span class="clock" id="clock">--:--</span>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ホーム -->
+  <section class="panel panel-home" id="panel-home" data-panel="home" role="tabpanel">
+    <div class="hero">
+      <video class="hero-video" id="heroVideo" src="./assets/hero.mp4" poster="./assets/keyart.jpg" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
+      <div class="hero-shade"></div>
+      <div class="hero-inner">
+        <p class="eyebrow">DC ／ ワーナー・ブラザース映画 ・ 2024年10月11日（金）公開</p>
+        <img class="hero-logo" src="./assets/logo.png" alt="ジョーカー：フォリ・ア・ドゥ" width="1500" height="884">
+        <p class="hero-copy">世界は、舞台。</p>
+        <p class="hero-subcopy">世紀のショーが始まる――その笑いはもう、誰にも止められない。</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" data-focus data-action="play-trailer" data-id="76Xe0ZjonaE"><span class="ic">▶</span>予告編を見る</button>
+          <button class="btn btn-ghost" data-focus data-action="goto" data-tab="watch">どこで観る？<span class="btn-chip">8サービス</span></button>
+          <button class="btn btn-ghost" data-focus data-action="goto" data-tab="sound">シネマ音響<span class="btn-chip auto">自動ON</span></button>
+        </div>
+        <ul class="hero-meta">
+          <li>138分</li><li>PG12</li><li>アメリカ</li><li>ドラマ／クライム／スリラー</li><li>第81回ベネチア国際映画祭 コンペティション出品</li>
+        </ul>
+      </div>
+      <div class="hero-foot">
+        <span class="credit">© &amp; TM DC　© 2024 Warner Bros. Ent. All Rights Reserved.</span>
+        <span class="hero-note">公式予告編と公式配信サービスへのリンクをまとめた、テレビ向けの非公式ファンガイドです。</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 予告編 -->
+  <section class="panel" id="panel-trailer" data-panel="trailer" role="tabpanel" hidden>
+    <div class="panel-head">
+      <p class="kicker">OFFICIAL VIDEOS</p>
+      <h2>公式予告編・映像</h2>
+      <p class="lead">ワーナー ブラザース ジャパン公式チャンネルの映像です。予告編は日本語字幕入り。OKで大画面再生します。</p>
+    </div>
+    <div class="trailer-grid" id="trailerGrid"></div>
+    <div class="row-links">
+      <a class="link-btn" data-focus href="https://www.youtube.com/playlist?list=PLizFMbnOjAaXZ8Wavhv9nGMCakY_rfj_g" target="_blank" rel="noopener">公式YouTubeプレイリストを開く ↗</a>
+      <a class="link-btn" data-focus href="https://wwws.warnerbros.co.jp/jokermovie/" target="_blank" rel="noopener">公式サイトを開く ↗</a>
+    </div>
+  </section>
+
+  <!-- どこで観る -->
+  <section class="panel" id="panel-watch" data-panel="watch" role="tabpanel" hidden>
+    <div class="panel-head">
+      <p class="kicker">WHERE TO WATCH</p>
+      <h2>どこで観る？ — 公式配信サービス</h2>
+      <p class="lead">『ジョーカー：フォリ・ア・ドゥ』を日本で観られる公式サービスです。OKで各サービスの公式ページが開きます。</p>
+    </div>
+    <div id="watchGroups"></div>
+    <div class="subtitle-guide card" id="subtitleGuide">
+      <h3><span class="jp-mark">字</span>日本語字幕で観るには</h3>
+      <ol class="steps">
+        <li><b>再生画面で字幕をオン</b><span>プレイヤーの「字幕」アイコン、またはリモコンの字幕ボタンを押します。</span></li>
+        <li><b>「日本語」を選ぶ</b><span>表記は「日本語」「日本語字幕」「JP」など。英語になっていたら日本語に切り替えます。</span></li>
+        <li><b>音声も確認</b><span>音声が英語のままなら「音声」メニューを開き、日本語（吹替）があれば選べます。</span></li>
+      </ol>
+      <p class="fineprint">※ 公式予告編（このアプリ内）は日本語字幕入りです。本編の字幕・音声の対応はサービスによって異なります。</p>
+    </div>
+    <p class="source-note">配信状況・料金は映画.com／Filmarksの2026年12月時点の情報です。最新の状況は各サービスの公式ページでご確認ください。</p>
+  </section>
+
+  <!-- シネマ音響 -->
+  <section class="panel" id="panel-sound" data-panel="sound" role="tabpanel" hidden>
+    <div class="panel-head">
+      <p class="kicker">CINEMA SOUND ENGINE</p>
+      <h2>シネマ音響モード <span class="auto-badge"><i></i>自動でON</span></h2>
+      <p class="lead">アプリを開いた瞬間に、アプリ内のすべての音へ映画館（TOHOシネマズのプレミアムサウンドのような）迫力と包まれ感の処理を自動で適用します。設定も操作も要りません。</p>
+    </div>
+    <div class="sound-grid">
+      <div class="sound-card">
+        <ul class="chain-list">
+          <li><span class="chain-name">サブウーファー帯ブースト</span><span class="chain-val">+6 dB ／ 80 Hz</span></li>
+          <li><span class="chain-name">超低域の押し出し</span><span class="chain-val">+4 dB ／ 48 Hz</span></li>
+          <li><span class="chain-name">濁りカット</span><span class="chain-val">−3 dB ／ 320 Hz</span></li>
+          <li><span class="chain-name">台詞の明瞭度</span><span class="chain-val">+3.5 dB ／ 3 kHz</span></li>
+          <li><span class="chain-name">空気感シェルフ</span><span class="chain-val">+2 dB ／ 11 kHz</span></li>
+          <li><span class="chain-name">ダイナミック・コンプレッサー</span><span class="chain-val">映画館の音圧 ／ −20 dB・5:1</span></li>
+          <li><span class="chain-name">大ホール残響</span><span class="chain-val">2.4 秒 ／ ステレオ</span></li>
+          <li><span class="chain-name">ラウドネス自動調整</span><span class="chain-val">リミッター内蔵</span></li>
+        </ul>
+        <div class="sound-actions">
+          <button class="btn btn-primary" data-focus data-action="demo"><span class="ic">▶</span>シネマ音響デモを再生</button>
+        </div>
+        <p class="fineprint">※ このアプリ内の音（操作音・アンビエント・デモ音）には自動でかかります。配信サービスやYouTubeで本編・予告編を再生するときの音は、テレビ本体の音響設定に従います（テレビ側は「映画／シネマ」音声モードのままでOK）。</p>
+      </div>
+      <div class="sound-card sound-visual">
+        <canvas id="eqCanvas" aria-hidden="true"></canvas>
+        <div class="eq-caption"><span>CINEMA SOUND ENGINE</span><span class="eq-live"><i></i>自動適用中</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 作品情報 -->
+  <section class="panel" id="panel-info" data-panel="info" role="tabpanel" hidden>
+    <div class="panel-head">
+      <p class="kicker">ABOUT THE FILM</p>
+      <h2>作品情報</h2>
+    </div>
+    <div class="info-layout">
+      <div class="info-main">
+        <h3>あらすじ</h3>
+        <div id="synopsis"></div>
+        <h3 id="infoData">作品データ</h3>
+        <dl class="data-grid" id="filmData"></dl>
+        <h3 id="trivia">トリビア</h3>
+        <ul class="trivia-list" id="triviaList"></ul>
+      </div>
+      <div class="info-side">
+        <img class="poster" src="./assets/poster.jpg" alt="ジョーカー：フォリ・ア・ドゥ ポスター" width="640" height="1107" loading="lazy">
+        <div id="infoLinks" class="row-links vertical">
+          <a class="link-btn" data-focus href="https://wwws.warnerbros.co.jp/jokermovie/" target="_blank" rel="noopener">公式サイト ↗</a>
+          <a class="link-btn" data-focus href="https://eiga.com/movie/98960/" target="_blank" rel="noopener">映画.com 作品ページ ↗</a>
+          <a class="link-btn" data-focus href="https://filmarks.com/movies/104708" target="_blank" rel="noopener">Filmarks 作品ページ ↗</a>
+        </div>
+      </div>
+    </div>
+    <h3>キャスト</h3>
+    <div class="cast-grid" id="castGrid"></div>
+    <h3>スタッフ</h3>
+    <dl class="staff-list" id="staffList"></dl>
+  </section>
+
+  <!-- 検索 -->
+  <section class="panel" id="panel-search" data-panel="search" role="tabpanel" hidden>
+    <div class="panel-head">
+      <p class="kicker">JAPANESE SEARCH</p>
+      <h2>日本語で検索</h2>
+      <p class="lead">ひらがな・カタカナ・漢字で、キャスト・スタッフ・配信サービス・ページ内の言葉を探せます（例：じょーかー／れでぃーがが／みほうだい／じまく）。</p>
+    </div>
+    <div class="search-layout">
+      <div class="search-left">
+        <input id="searchInput" class="search-input" data-focus type="search" placeholder="ひらがな・カタカナ・漢字で入力（リモコンは下のキーボード）" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="検索語を入力">
+        <div class="chips" id="searchChips"></div>
+        <div class="keyboard" id="kanaKeyboard" aria-label="かなキーボード"></div>
+      </div>
+      <div class="search-right">
+        <div class="result-head"><span id="resultCount">おすすめ</span></div>
+        <div class="results" id="searchResults"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="hints">
+  <span class="hint"><kbd>◀</kbd><kbd>▶</kbd><kbd>▲</kbd><kbd>▼</kbd>移動</span>
+  <span class="hint"><kbd>OK</kbd>決定</span>
+  <span class="hint"><kbd>戻る</kbd>ひとつ前へ</span>
+  <span class="hint-tip">リモコンでも、キーボード（矢印・Enter・Esc）でも操作できます</span>
+</footer>
+
+<!-- モーダル（予告編 / シネマ音響デモ） -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-backdrop"></div>
+  <div class="modal-body" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <h3 id="modalTitle"></h3>
+      <div class="modal-tools">
+        <a class="modal-link" id="modalExternal" href="#" target="_blank" rel="noopener" data-focus hidden>YouTubeで開く ↗</a>
+        <button class="modal-close" id="modalClose" data-focus>✕ 閉じる</button>
+      </div>
+    </div>
+    <div class="modal-stage" id="modalStage"></div>
+    <div class="modal-foot" id="modalFoot"></div>
+  </div>
+</div>
+
+<script src="./data.js"></script>
+<script src="./audio.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

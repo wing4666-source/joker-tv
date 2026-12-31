@@ -1,0 +1,16 @@
+{
+  "name": "ジョーカー：フォリ・ア・ドゥ TV",
+  "short_name": "JOKER TV",
+  "description": "映画『ジョーカー：フォリ・ア・ドゥ』をテレビの大画面で楽しむTVアプリ。公式予告編、公式配信ガイド、自動でオンになるシネマ音響モード、日本語検索。",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#07060a",
+  "theme_color": "#07060a",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
