@@ -1,5 +1,6 @@
-/* JOKER TV — オフラインキャッシュ（アプリ本体のみ。外部サイト・YouTubeはキャッシュしません） */
-var CACHE = 'joker-tv-v1';
+/* JOKER TV — オフラインキャッシュ（アプリ本体のみ。外部サイト・YouTubeはキャッシュしません）
+   キャッシュがあれば即表示しつつ、裏で最新版を取りに行ってキャッシュを更新します。 */
+var CACHE = 'joker-tv-v2';
 var ASSETS = [
   './',
   './index.html',
@@ -40,14 +41,18 @@ self.addEventListener('fetch', function (e) {
 
   e.respondWith(
     caches.match(req).then(function (hit) {
-      if (hit) return hit;
-      return fetch(req).then(function (res) {
+      var net = fetch(req).then(function (res) {
         if (res && res.status === 200) {
           var copy = res.clone();
           caches.open(CACHE).then(function (c) { c.put(req, copy); });
         }
         return res;
-      }).catch(function () {
+      });
+      if (hit) {
+        net.catch(function () {});
+        return hit;
+      }
+      return net.catch(function () {
         return caches.match('./index.html');
       });
     })
